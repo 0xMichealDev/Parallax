@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "latestRelease": "creator-tools-2026-11-16",
+  "latestRelease": "dashboard-refresh-2026-12-27",
   "releases": [
     {
       "id": "worlds-expeditions-2026-10-28",
@@ -173,6 +173,10 @@
     {
       "id": "creator-tools-2026-11-16",
       "manifest": "platform-updates/creator-tools-2026-11-16/PUBLIC-SYNC.json"
+    },
+    {
+      "id": "dashboard-refresh-2026-12-27",
+      "manifest": "platform-updates/dashboard-refresh-2026-12-27/PUBLIC-SYNC.json"
     }
   ]
 }

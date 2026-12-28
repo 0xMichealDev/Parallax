@@ -1,5 +1,9 @@
 # Changelog
 
+## PARALLAX dashboard refresh — v266
+
+The dashboard puts token lookup and Market Radar together, with illustrated shortcuts to Terminal, Wallet Watch, Project Atlas and Earthbound PvP. [Release notes](docs/updates/dashboard-refresh-2026-12-27.md) · [Exact source snapshot](platform-updates/dashboard-refresh-2026-12-27/).
+
 ## PARALLAX Creator Tools navigation — v265
 
 Multicam is available in the Creator Tools section of Creator Studio. [Release notes](docs/updates/creator-tools-2026-11-16.md) · [Exact source snapshot](platform-updates/creator-tools-2026-11-16/).
