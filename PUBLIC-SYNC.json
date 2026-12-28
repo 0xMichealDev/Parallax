@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "latestRelease": "dashboard-refresh-2026-12-27",
+  "latestRelease": "dashboard-obsidian-2026-12-27",
   "releases": [
     {
       "id": "worlds-expeditions-2026-10-28",
@@ -177,6 +177,10 @@
     {
       "id": "dashboard-refresh-2026-12-27",
       "manifest": "platform-updates/dashboard-refresh-2026-12-27/PUBLIC-SYNC.json"
+    },
+    {
+      "id": "dashboard-obsidian-2026-12-27",
+      "manifest": "platform-updates/dashboard-obsidian-2026-12-27/PUBLIC-SYNC.json"
     }
   ]
 }

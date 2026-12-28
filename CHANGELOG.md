@@ -1,5 +1,9 @@
 # Changelog
 
+## PARALLAX Obsidian dashboard — v267
+
+Obsidian Black and titanium-gray surfaces replace the navy dashboard palette, with silver controls and restrained violet accents. [Release notes](docs/updates/dashboard-obsidian-2026-12-27.md) · [Exact source snapshot](platform-updates/dashboard-obsidian-2026-12-27/).
+
 ## PARALLAX dashboard refresh — v266
 
 The dashboard puts token lookup and Market Radar together, with illustrated shortcuts to Terminal, Wallet Watch, Project Atlas and Earthbound PvP. [Release notes](docs/updates/dashboard-refresh-2026-12-27.md) · [Exact source snapshot](platform-updates/dashboard-refresh-2026-12-27/).
