@@ -1,0 +1,298 @@
+/* Dashboard only. Shared navigation, data and preference logic stay in the workspace shell. */
+body.workspace-shell.prlx-system.dashboard-desk {
+  --desk-bg: #080809;
+  --desk-panel: #111113;
+  --desk-rule: #34343a;
+  --prlx-canvas: #080809;
+  --prlx-panel: #111113;
+  --prlx-raised: #1b1b1f;
+  --prlx-ink: #f4f4f5;
+  --prlx-secondary: #d4d4d8;
+  --prlx-muted: #a1a1aa;
+  --prlx-line: #34343a;
+  --prlx-line-strong: #49494f;
+  --prlx-blue: #c4b5fd;
+  --prlx-blue-bright: #e4e4e7;
+  --desk-ice: #f4f4f5;
+  --desk-muted: #a1a1aa;
+  --desk-accent: #c4b5fd;
+  --desk-amber: #ffcb83;
+  --prlx-accent: #a78bfa;
+  --prlx-accent-rgb: 167,139,250;
+  --desk-gap: clamp(12px,1.2vw,20px);
+  --desk-pad: clamp(18px,1.75vw,28px);
+  color: var(--desk-ice);
+  background: var(--desk-bg) !important;
+}
+body.dashboard-desk.workspace-shell.prlx-system .dashboard-sidebar,
+body.dashboard-desk.workspace-shell.prlx-system .workspace-header,
+body.dashboard-desk.prlx-system > .mobile-dock {
+  background: #0c0c0ef5;
+  border-color: var(--desk-rule);
+}
+body.dashboard-desk.prlx-system :is(.dashboard-sidebar,.workspace-header) .brand-orbit {display:none}
+body.dashboard-desk :is(.dashboard-sidebar,.workspace-header) .brand::before {
+  content:""; display:block; flex:none; width:42px; height:42px;
+  background:url('/assets/dashboard-orbit/emblem.webp') center/contain no-repeat;
+  mix-blend-mode:screen;
+}
+body.dashboard-desk.prlx-system .dashboard-sidebar .brand {gap:7px;padding-left:3px;letter-spacing:.19em}
+body.dashboard-desk.prlx-system .dashboard-sidebar nav a {
+  font-size:14px; min-height:42px; gap:12px; border-radius:9px; color:#c3c3c3;
+}
+body.dashboard-desk.prlx-system .dashboard-sidebar nav a svg {width:19px;height:19px;stroke-width:1.55}
+body.dashboard-desk.prlx-system .dashboard-sidebar nav a:hover {background:#a0a0a010;color:white}
+body.dashboard-desk.prlx-system .dashboard-sidebar nav a[aria-current=page] {
+  color:#f4f4f5; background:linear-gradient(100deg,#29292d,#1b1b1f);
+  border:1px solid #9b9b9b44; box-shadow:inset 3px 0 #a78bfa;
+}
+body.dashboard-desk .dashboard-sidebar nav a[aria-current=page] svg {color:#c4b5fd}
+body.dashboard-desk.prlx-system .prlx-nav-group h2 {font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#949494}
+body.dashboard-desk.prlx-system .prlx-gold-link {border:1px solid #ffcc7138;border-radius:10px;background:linear-gradient(110deg,#ffbf4212,transparent);color:#f8cf86}
+body.dashboard-desk.prlx-system .prlx-gold-link span {font-size:14px}
+body.dashboard-desk .prlx-footer-links svg {display:none}
+body.dashboard-desk.prlx-system .prlx-footer-links a:last-child {color:var(--desk-accent)}
+body.dashboard-desk.prlx-system .workspace-header :is(.dashboard-search,.account-link,.prlx-motion-button) {
+  border-radius:9px; color:#d3d3d3; background:#151515; border-color:#ffffff21; font-size:14px;
+}
+body.dashboard-desk.prlx-system .workspace-header .account-link {color:#ececec;background:#282828;border-color:#a6a6a652}
+body.dashboard-desk.prlx-system .workspace-header :is(.account-link,.prlx-motion-button,.dashboard-search):hover {background:#2c2c2c}
+body.dashboard-desk.prlx-system .dashboard-search kbd {color:#c0c0c0;font-size:12px;padding:2px 6px}
+body.dashboard-desk.prlx-system .dashboard-breadcrumb span:first-child {font-size:12px;letter-spacing:.09em}
+body.dashboard-desk.prlx-system .workspace-header .prlx-motion-button {width:38px;height:38px;padding:0;justify-content:center}
+body.dashboard-desk .prlx-motion-button span {display:none}
+body.dashboard-desk #main {background:var(--desk-bg);display:flow-root}
+.dashboard-desk .desk-heading,
+.dashboard-desk #dashboard-destinations,
+.dashboard-desk #dashboard-panel-heading,
+.dashboard-desk #dashboard-panels {width:min(100%,1500px);margin-inline:auto}
+.dashboard-desk :is(#dashboard-panel-heading,#dashboard-journey,#official-token) {scroll-margin-top:76px}
+
+/* Orbital panorama */
+.dashboard-desk .desk-heading {
+  position:relative;isolation:isolate;overflow:hidden;display:flex;flex-flow:column;align-items:start;justify-content:center;
+  min-height:clamp(228px,19vw,320px);padding:clamp(26px,3vw,50px);
+  margin-top:clamp(20px,2vw,30px);border-radius:20px;background:#0e0e0e;
+}
+.dashboard-desk .desk-heading picture,.dashboard-desk .desk-heading::after {
+  position:absolute; inset:0; border-radius:inherit;pointer-events:none;z-index:-1;
+}
+.dashboard-desk .desk-heading::after {
+  content:"";border:1px solid #c6c6c640;
+  background:linear-gradient(90deg,#14141488,transparent 62%),linear-gradient(0deg,#1d1d1d2b,transparent 40%);
+}
+.dashboard-desk .desk-heading picture img {width:100%;height:100%;object-fit:cover;object-position:72% 47%}
+.dashboard-desk .desk-network {display:flex;align-items:center;gap:10px;font:550 12px/1.4 var(--prlx-ui);text-transform:uppercase;letter-spacing:.15em;color:#dcdcdc}
+body.dashboard-desk .desk-heading h1 {
+  color:white; margin:12px 0 24px; font:550 clamp(44px,4.25vw,72px)/1.06 var(--prlx-ui); letter-spacing:-.055em;
+}
+body.dashboard-desk .desk-heading .journey-topline {position:static;gap:11px;justify-content:start;flex-wrap:wrap}
+body.dashboard-desk .desk-heading .journey-topline a {
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:9px 16px;
+  font:550 14px/1.4 var(--prlx-ui);letter-spacing:-.01em;text-decoration:none;
+  color:#f0f0f0;background:#1a1a1acc;backdrop-filter:blur(12px);border:1px solid #d5d5d547;border-radius:10px;
+}
+body.dashboard-desk .desk-heading .desk-skip:not(:focus) {position:absolute;left:-9999px}
+body.dashboard-desk .desk-heading #watch-dashboard-tour {background:#f4f4f4;color:#121212;border-color:#fff}
+body.dashboard-desk .desk-heading #watch-dashboard-tour:hover {background:#d5d5d5}
+body.dashboard-desk .desk-heading .journey-topline .desk-observatory:hover {background:#333333}
+.dashboard-desk .desk-heading .desk-observatory svg {width:18px;stroke-width:1.4}
+@media (prefers-reduced-motion:no-preference) {
+  .dashboard-desk[data-motion=running][data-page-visible=true] .desk-heading picture {animation:desk-drift 24s ease-in-out infinite alternate}
+}
+@keyframes desk-drift {to{transform:scale(1.045) translateX(-.9%)}}
+
+/* Tool art fades behind the names. */
+body.dashboard-desk #dashboard-destinations {border:0;padding:21px 0 0}
+body.dashboard-desk .journey-section-heading,
+body.dashboard-desk #dashboard-panel-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-block:0 12px}
+body.dashboard-desk .journey-section-heading h2,
+body.dashboard-desk #dashboard-panel-heading h2 {margin:0;color:var(--desk-ice);font:550 22px/1.25 var(--prlx-ui);letter-spacing:-.035em}
+body.dashboard-desk .journey-section-heading > a,
+body.dashboard-desk #layout-customize {
+  display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 0;
+  border:0;background:transparent;color:var(--desk-accent);font:500 14px/1.4 var(--prlx-ui);
+}
+body.dashboard-desk :is(.journey-section-heading>a,#layout-customize) svg {width:17px;height:17px}
+body.dashboard-desk :is(.journey-section-heading>a,#layout-customize):hover {color:white}
+body.dashboard-desk .journey-destination-grid {display:grid;gap:var(--desk-gap);grid-template-columns:repeat(4,minmax(0,1fr))}
+.launch-terminal {--light:71,165,255}
+.launch-wallet {--light:178,116,255}
+.launch-atlas {--light:58,215,193}
+.launch-earthbound {--light:255,154,73}
+body.dashboard-desk #dashboard-destinations .journey-destination-grid a {
+  isolation:isolate; position:relative; overflow:hidden; display:flex;align-items:start;justify-content:end;
+  gap:5px; min-height:clamp(144px,11.2vw,188px);padding:clamp(16px,1.48vw,25px)!important;
+  border:1px solid var(--desk-rule)!important;border-radius:15px;
+  background:linear-gradient(140deg,#1b1b1f,#111113);
+  transition:transform .25s,border-color .25s;
+}
+body.dashboard-desk #dashboard-destinations .journey-destination-grid a:is(:hover,:focus-visible) {
+  border-color:rgba(var(--light),.66)!important; transform:translateY(-3px);
+}
+.dashboard-desk .journey-destination-grid img {
+  pointer-events:none;position:absolute;z-index:-1;top:0;right:-5%;width:75%;height:78%;object-fit:contain;
+  object-position:right top;mix-blend-mode:screen;mask-image:linear-gradient(198deg,#000 36%,#000b 53%,#0002 75%,transparent 89%);transition:transform .45s;
+}
+.dashboard-desk .journey-destination-grid .launch-wallet img {right:-4%;top:3%;height:71%}
+.dashboard-desk .journey-destination-grid .launch-earthbound img {right:-12%;height:94%;width:83%}
+.dashboard-desk .journey-destination-grid a:hover img {transform:scale(1.07)}
+.dashboard-desk .journey-destination-grid svg {margin-bottom:auto;color:rgb(var(--light));width:23px;height:23px}
+body.dashboard-desk .journey-destination-grid strong {font:600 clamp(17px,1.4vw,22px)/1.2 var(--prlx-ui);letter-spacing:-.028em;color:white;text-shadow:0 1px 10px #070707}
+body.dashboard-desk .journey-destination-grid a>span:last-child {color:#c5c5c5;font:400 14px/1.4 var(--prlx-ui)}
+body.dashboard-desk #dashboard-panel-heading {margin-top:24px}
+body.dashboard-desk #dashboard-panel-heading>div {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+body.dashboard-desk #layout-summary {margin:0;color:#9e9e9e;font-size:12px}
+
+/* Token lookup and project shortcuts share one responsive panel. */
+body.dashboard-desk #dashboard-panels .dashboard-top-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--desk-gap);margin:0 0 12px}
+body.dashboard-desk #dashboard-panels :is(.desk-lookup,.dashboard-disclosure) {
+  min-width:0; border:1px solid var(--desk-rule)!important; border-radius:16px!important; background:var(--desk-panel)!important;
+}
+body.dashboard-desk #dashboard-panels .desk-lookup {
+  display:grid; grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);
+  align-items:center;gap:clamp(24px,3vw,48px);padding:var(--desk-pad);margin:0;
+}
+.dashboard-desk .desk-lookup-main,.dashboard-desk .desk-lookup-shortcuts {min-width:0}
+.dashboard-desk .desk-lookup-shortcuts {padding-left:var(--desk-pad);border-left:1px solid var(--desk-rule)}
+body.dashboard-desk #dashboard-panels #home-title {
+  display:flex;align-items:center;gap:10px;margin:0;font:550 20px/1.3 var(--prlx-ui);color:var(--desk-ice);letter-spacing:-.03em;
+}
+.dashboard-desk #dashboard-panels #home-title svg {color:#c4b5fd;width:23px;height:23px}
+.dashboard-desk .desk-lookup-main>p {font:400 15px/1.55 var(--prlx-ui);color:var(--desk-muted);margin:8px 0 18px}
+.dashboard-desk #home-token-search {display:block;margin:0;padding:0;border:none;background:none;max-width:none}
+.dashboard-desk #home-token-search label {display:block;font:500 14px/1.5 var(--prlx-ui);color:#dcdcdc;margin-bottom:9px}
+.dashboard-desk .desk-field {display:flex;gap:6px;background:#080809;border:1px solid #34343a;padding:5px;border-radius:12px}
+.dashboard-desk .desk-field:focus-within {border-color:#a78bfa;box-shadow:0 0 0 3px #8d8d8d20}
+.dashboard-desk #home-token-input {flex:1;width:0;min-width:0;padding:8px 10px;font:400 16px/1.4 var(--prlx-ui);border:none;outline:0;background:none;color:white}
+.dashboard-desk #home-token-input::placeholder {font-size:14px;color:#959595}
+.dashboard-desk #home-token-search button {cursor:pointer;padding:10px 15px;border:none;font:600 14px/1.5 var(--prlx-ui);background:#e4e4e7;color:#121212;border-radius:8px}
+.dashboard-desk #home-token-search button:hover {background:#eaeaea}
+.dashboard-desk #home-token-help {font-size:13px;line-height:1.45;color:#a9a9a9;margin:10px 0 0}
+.dashboard-desk #home-token-search:has([aria-invalid=true]) #home-token-help {color:#ffab9f}
+.dashboard-desk .desk-prlx {display:flex;align-items:center;gap:9px;padding:12px;background:linear-gradient(125deg,#212121,#171717);border:1px solid #cecece1a;border-radius:12px;color:#f4f4f4}
+.dashboard-desk .desk-prlx:hover {border-color:#858585}
+.dashboard-desk .desk-prlx img {mix-blend-mode:screen}
+.dashboard-desk .desk-prlx :is(strong,small) {display:block;font:550 15px/1.4 var(--prlx-ui)}
+.dashboard-desk .desk-prlx small {font-size:13px;font-weight:400;color:var(--desk-muted)}
+.dashboard-desk .desk-prlx span:last-child {margin-left:auto;font:13px var(--prlx-mono);color:#c7c7c7}
+.dashboard-desk .desk-links {display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
+.dashboard-desk .desk-links a {font-size:14px;color:var(--desk-accent)}
+.dashboard-desk .desk-links a:hover {color:white}
+/* A hidden comparison panel cannot receive focus from the design gallery. */
+body.dashboard-desk #dashboard-panels:has([data-dashboard-panel="premium"][hidden]) [data-dashboard-panel="examples"] :is([data-compare-look],#compare-status,.examples-heading>p) {display:none!important}
+body.dashboard-desk #dashboard-panels .dashboard-disclosure {margin:0 0 12px}
+body.dashboard-desk #dashboard-panels .dashboard-overview-detail {grid-column:1/-1;margin:0}
+body.dashboard-desk #dashboard-panels .dashboard-disclosure>summary {padding:18px var(--desk-pad);color:var(--desk-ice);border-radius:inherit}
+body.dashboard-desk #dashboard-panels .dashboard-disclosure>summary:hover {background:#96969609}
+body.dashboard-desk #dashboard-panels .dashboard-disclosure>summary strong {font-size:16px;font-weight:500}
+body.dashboard-desk #dashboard-panels .dashboard-disclosure>summary small {color:var(--desk-muted);font-size:14px}
+body.dashboard-desk[data-dashboard-density=compact] #dashboard-panels {--desk-pad:15px;--desk-gap:9px}
+body.dashboard-desk[data-dashboard-density=compact] #dashboard-panels .dashboard-disclosure>summary {min-height:46px;padding-block:10px}
+body.dashboard-desk[data-dashboard-density=compact] #dashboard-panels .dashboard-disclosure {margin-bottom:6px}
+body.dashboard-desk #layout-dialog :is(.layout-intro,.layout-storage,.layout-signin,.layout-status,.layout-density label,.layout-density legend,.layout-row-label strong,.layout-dialog-footer button) {font-size:14px}
+body.dashboard-desk #layout-dialog :is(.layout-show,.layout-row-label small,.layout-row-button[data-layout-action=pin]) {font-size:12px}
+body.dashboard-desk #layout-dialog .layout-storage {border-color:#a78bfa;background:#36363655}
+body.dashboard-desk #layout-dialog .layout-row {background:transparent}
+body.dashboard-desk #layout-dialog input {accent-color:#c6c6c6}
+body.dashboard-desk #layout-dialog .layout-save {background:#e4e4e7;color:#121212}
+body.dashboard-desk #layout-dialog,body.dashboard-desk #dashboard-tour {background:#111113;border-color:#34343a}
+body.dashboard-desk #dashboard-journey { margin-top: 32px; border-block: 1px solid var(--desk-rule); }
+body.dashboard-desk #dashboard-journey[data-journey-mode="scroll"] { height: 170svh; }
+body.dashboard-desk [data-journey-mode="scroll"] .journey-stage { height: clamp(520px, 74svh, 740px); }
+.dashboard-desk .desk-flight-navigation {
+  position: absolute;
+  z-index: 1;
+  inset: 18px 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dashboard-desk .desk-flight-navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  color: #eeeeee;
+  font: 550 13px/1.4 var(--prlx-ui, Inter, system-ui, sans-serif);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+body.dashboard-desk .journey-copy em { color: var(--desk-accent); }
+body.dashboard-desk [data-journey-mode="scroll"] .journey-chapters { top: 19%; }
+body.dashboard-desk .journey-actions .journey-primary { color: #202020; background: var(--desk-accent); border-color: var(--desk-accent); }
+body.dashboard-desk .journey-progress span { background: var(--desk-amber); }
+
+@media(max-width:1100px) {
+  body.dashboard-desk .journey-destination-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.dashboard-desk .journey-destination-grid img {right:0}
+  body.dashboard-desk .journey-destination-grid .launch-earthbound img {right:-3%}
+  .dashboard-desk .desk-field {flex-wrap:wrap}
+  .dashboard-desk #home-token-input {min-width:min(100%,170px)}
+  .dashboard-desk #home-token-search button {flex:none}
+}
+@media(max-width:900px) {
+  body.dashboard-desk #dashboard-panels .desk-lookup {grid-template-columns:minmax(0,1fr);gap:18px}
+  body.dashboard-desk .desk-lookup-shortcuts {padding-left:0;border-left:0}
+  body.dashboard-desk .workspace-header .brand::before {width:34px;height:34px}
+  body.dashboard-desk #dashboard-destinations {padding-top:14px}
+  body.dashboard-desk #dashboard-panel-heading {margin-top:18px}
+}
+@media(max-width:720px) {
+  body.dashboard-desk .desk-heading {margin-top:15px;padding:24px;min-height:228px}
+  body.dashboard-desk .desk-heading h1 {margin:10px 0 22px;font-size:40px}
+  body.dashboard-desk .desk-heading .journey-topline {gap:8px}
+  body.dashboard-desk .desk-heading .journey-topline a {padding-inline:12px;gap:7px}
+  body.dashboard-desk .journey-section-heading h2,body.dashboard-desk #dashboard-panel-heading h2 {font-size:20px}
+  body.dashboard-desk #dashboard-destinations .journey-destination-grid a {padding:14px!important;min-height:144px}
+  body.dashboard-desk #dashboard-panel-heading>div {display:grid}
+  body.dashboard-desk #layout-summary {font-size:12px;line-height:1.4}
+  body.dashboard-desk #layout-customize {flex:none}
+  body.dashboard-desk .desk-network {font-size:12px;letter-spacing:.11em}
+}
+@media(max-width:540px) {
+  .dashboard-desk .desk-flight-navigation {inset:12px 22px auto}
+  body.dashboard-desk .desk-heading {min-height:247px;padding:21px 18px;justify-content:start}
+  body.dashboard-desk .desk-heading picture img {object-position:89% center}
+  body.dashboard-desk .desk-heading::after {background:linear-gradient(115deg,#0a0a0ad9,transparent 64%),linear-gradient(0deg,#090909b5,transparent 48%)}
+  body.dashboard-desk .desk-heading h1 {font-size:36px;text-shadow:0 2px 12px #0a0a0a}
+  body.dashboard-desk .desk-heading .journey-topline {margin-top:auto}
+  body.dashboard-desk .journey-destination-grid {gap:10px}
+  body.dashboard-desk .journey-destination-grid img {width:87%;right:-9%;top:2%}
+  body.dashboard-desk .journey-destination-grid .launch-wallet img {right:-10%}
+  body.dashboard-desk .journey-destination-grid .launch-earthbound img {width:109%;right:-15%;top:0}
+  body.dashboard-desk .journey-destination-grid svg {width:19px;height:19px}
+  body.dashboard-desk .journey-destination-grid strong {font-size:16px}
+  body.dashboard-desk .journey-destination-grid a>span:last-child {font-size:13px}
+}
+@media(max-width:375px) {
+  .dashboard-desk #home-token-search button {width:100%}
+  body.dashboard-desk .desk-heading {padding-inline:12px}
+  body.dashboard-desk .desk-heading .journey-topline a {padding-inline:8px;font-size:13px}
+  body.dashboard-desk #dashboard-destinations .journey-destination-grid a {padding:11px!important}
+  body.dashboard-desk #dashboard-panel-heading {align-items:start}
+  body.dashboard-desk .desk-prlx {padding:8px;gap:4px}
+}
+
+@media(max-width:355px) {
+  body.dashboard-desk.prlx-system .workspace-header .account-link {padding:6px;font-size:12px}
+  body.dashboard-desk .workspace-header .brand::before {width:28px;height:28px}
+  body.dashboard-desk #layout-dialog .layout-row-actions {gap:3px}
+}
+
+
+/* Neutral titanium finishes for secondary dashboard controls and expanded panels. */
+body.dashboard-desk.prlx-system .dashboard-search kbd {background:#111113;border-color:var(--desk-rule)}
+body.dashboard-desk.prlx-system .dashboard-command {background:#111113;border-color:var(--desk-rule);color:var(--desk-ice)}
+body.dashboard-desk.prlx-system .dashboard-command :is(.command-input-wrap,.tool-category>h3) {background:#1b1b1f;border-color:var(--desk-rule)}
+body.dashboard-desk.prlx-system .dashboard-command :is(.tool-category>a,#directory-scope) {color:var(--desk-accent)}
+body.dashboard-desk #layout-dialog :is(button,.layout-density label) {background:#1b1b1f;border-color:#34343a;color:#e4e4e7}
+body.dashboard-desk #layout-dialog button:hover:not(:disabled) {background:#29292d;border-color:#777780}
+body.dashboard-desk #layout-dialog .layout-save {background:#e4e4e7;color:#111113}
+body.dashboard-desk #layout-dialog :is(.layout-signin,.layout-status,.layout-intro,.layout-show,.layout-row-label small) {color:#b5b5bf}
+body.dashboard-desk #layout-dialog .layout-storage {background:#1b1b1f;color:#d4d4d8}
+body.dashboard-desk #layout-dialog .layout-row-button[aria-pressed=true] {background:#a78bfa22;border-color:#a78bfa;color:#ddd6fe}
+body.dashboard-desk #dashboard-panels :is(.dashboard-next,.following-home,.eco-teaser,.home-premium,.home-examples,.site-growth,.terminal-purpose,.home-release-notes,.path-card,.example-card,.briefing-entry,.discovery-compact) {
+  background-color:var(--desk-panel)!important;border-color:var(--desk-rule)!important;
+}
+body.dashboard-desk :is(.dashboard-token-bar,.dashboard-utility,.project-strip) {background:#111113!important;border-color:var(--desk-rule)!important}

@@ -1,5 +1,9 @@
 <p align="center">
 
+## PARALLAX dashboard cleanup — v268
+
+The dashboard replaces the unavailable Market Radar widget with a wider Token lookup panel and keeps the $PRLX shortcut alongside it. [Release notes](docs/updates/dashboard-cleanup-2026-12-27.md) · [Exact source snapshot](platform-updates/dashboard-cleanup-2026-12-27/).
+
 ## PARALLAX Obsidian dashboard — v267
 
 Obsidian Black and titanium-gray surfaces replace the navy dashboard palette, with silver controls and restrained violet accents. [Release notes](docs/updates/dashboard-obsidian-2026-12-27.md) · [Exact source snapshot](platform-updates/dashboard-obsidian-2026-12-27/).
