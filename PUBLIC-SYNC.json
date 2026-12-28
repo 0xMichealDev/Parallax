@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "latestRelease": "dashboard-cleanup-2026-12-27",
+  "latestRelease": "dashboard-station-2026-12-27",
   "releases": [
     {
       "id": "worlds-expeditions-2026-10-28",
@@ -185,6 +185,10 @@
     {
       "id": "dashboard-cleanup-2026-12-27",
       "manifest": "platform-updates/dashboard-cleanup-2026-12-27/PUBLIC-SYNC.json"
+    },
+    {
+      "id": "dashboard-station-2026-12-27",
+      "manifest": "platform-updates/dashboard-station-2026-12-27/PUBLIC-SYNC.json"
     }
   ]
 }

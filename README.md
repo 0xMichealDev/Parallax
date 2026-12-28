@@ -1,5 +1,9 @@
 <p align="center">
 
+## PARALLAX interactive observatory — v269
+
+The Orbital Observatory now lets you pick Atlas, Station or Earth on a panoramic map. The dashboard scrolls normally through the section. [Release notes](docs/updates/dashboard-station-2026-12-27.md) · [Exact source snapshot](platform-updates/dashboard-station-2026-12-27/).
+
 ## PARALLAX dashboard cleanup — v268
 
 The dashboard replaces the unavailable Market Radar widget with a wider Token lookup panel and keeps the $PRLX shortcut alongside it. [Release notes](docs/updates/dashboard-cleanup-2026-12-27.md) · [Exact source snapshot](platform-updates/dashboard-cleanup-2026-12-27/).
